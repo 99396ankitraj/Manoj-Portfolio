@@ -11,6 +11,8 @@ export function EducationSection() {
         "Data Structures and Algorithms",
         "Database Management Systems (DBMS)",
         "Operating Systems",
+        "Computer Networks",
+        "Software Engineering",
         "Object-Oriented Programming (Python)",
       ],
     },
@@ -19,20 +21,34 @@ export function EducationSection() {
       institution: "CHSE Odisha",
       period: "2018 – 2020",
       percentage: "73%",
+      coursework: [
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "English",
+        "Computer Science",
+      ],
     },
     {
       degree: "Secondary (Class X)",
       institution: "BSE Odisha",
       period: "2017 – 2018",
       percentage: "76%",
+      coursework: [
+        "Mathematics",
+        "Science",
+        "Social Science",
+        "English",
+        "Regional Language",
+      ],
     },
   ];
 
   return (
-    <section id="education" className="py-20 md:py-32 bg-gray-50">
+    <section id="education" className="py-20 md:py-32 bg-gradient-to-br from-indigo-50 via-purple-50 to-blue-50">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-4">
             Education
           </h2>
           <p className="text-lg text-muted-foreground mb-16">
@@ -43,7 +59,7 @@ export function EducationSection() {
             {education.map((edu, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-xl p-6 border border-border hover:shadow-lg transition-shadow"
+                className="bg-gradient-to-br from-white to-purple-50 rounded-xl p-6 border border-indigo-200 hover:shadow-lg hover:border-purple-300 transition-all"
               >
                 <div className="flex items-start gap-4">
                   <Award
@@ -65,13 +81,13 @@ export function EducationSection() {
                       <div>
                         <p className="text-sm font-medium text-foreground mb-2 flex items-center gap-2">
                           <BookOpen size={16} />
-                          Relevant Coursework
+                          {idx === 0 ? "Relevant Coursework" : "Subjects"}
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {edu.coursework.map((course) => (
                             <span
                               key={course}
-                              className="text-xs px-2 py-1 bg-blue-100 text-primary rounded"
+                              className="text-xs px-2 py-1 bg-gradient-to-r from-blue-100 to-purple-100 text-primary rounded"
                             >
                               {course}
                             </span>

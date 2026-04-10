@@ -7,18 +7,19 @@ export function Header() {
 
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "About", href: "#about" },
     { label: "Skills", href: "#skills" },
+    { label: "Soft Skills", href: "#soft-skills" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
+    { label: "Education", href: "#education" },
     { label: "Contact", href: "#contact" },
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-border shadow-sm">
+    <header className="sticky top-0 z-50 bg-gradient-to-r from-white via-blue-50 to-purple-50 border-b border-purple-200 shadow-sm">
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
         {/* Logo */}
-        <Link to="/" className="text-2xl font-bold text-primary">
+        <Link to="/" className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
           MK
         </Link>
 
@@ -46,7 +47,7 @@ export function Header() {
 
       {/* Mobile Navigation */}
       {mobileOpen && (
-        <nav className="md:hidden bg-white border-t border-border">
+        <nav className="md:hidden bg-gradient-to-b from-blue-50 to-purple-50 border-t border-purple-200">
           <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
             {navLinks.map((link) => (
               <a

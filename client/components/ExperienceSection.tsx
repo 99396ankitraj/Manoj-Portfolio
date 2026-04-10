@@ -31,10 +31,10 @@ export function ExperienceSection() {
   ];
 
   return (
-    <section id="experience" className="py-20 md:py-32 bg-gray-50">
+    <section id="experience" className="py-20 md:py-32 bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-4">
             Professional Experience
           </h2>
           <p className="text-lg text-muted-foreground mb-16">
@@ -45,7 +45,7 @@ export function ExperienceSection() {
             {experiences.map((exp, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-xl p-8 border border-border hover:shadow-lg transition-shadow"
+                className="bg-gradient-to-br from-white to-blue-50 rounded-xl p-8 border border-purple-200 hover:shadow-xl hover:border-blue-300 transition-all"
               >
                 <div className="flex items-start justify-between mb-4 flex-col sm:flex-row">
                   <div>

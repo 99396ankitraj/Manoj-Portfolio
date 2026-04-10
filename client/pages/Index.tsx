@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { SkillsSection } from "@/components/SkillsSection";
+import { SoftSkillsSection } from "@/components/SoftSkillsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { EducationSection } from "@/components/EducationSection";
@@ -13,6 +14,7 @@ export default function Index() {
       <Header />
       <HeroSection />
       <SkillsSection />
+      <SoftSkillsSection />
       <ExperienceSection />
       <ProjectsSection />
       <EducationSection />

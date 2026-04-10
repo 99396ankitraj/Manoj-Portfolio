@@ -21,10 +21,10 @@ export function ProjectsSection() {
   ];
 
   return (
-    <section id="projects" className="py-20 md:py-32">
+    <section id="projects" className="py-20 md:py-32 bg-gradient-to-b from-blue-50 to-white">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
             Featured Projects
           </h2>
           <p className="text-lg text-muted-foreground mb-16">
@@ -35,7 +35,7 @@ export function ProjectsSection() {
             {projects.map((project, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-xl overflow-hidden border border-border hover:shadow-xl transition-shadow"
+                className="bg-gradient-to-br from-white to-purple-50 rounded-xl overflow-hidden border border-purple-200 hover:shadow-xl hover:border-blue-300 transition-all"
               >
                 <div className="p-8">
                   <div className="mb-4">
@@ -69,7 +69,7 @@ export function ProjectsSection() {
                     {project.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 bg-purple-100 text-accent rounded-full text-sm font-medium"
+                        className="px-3 py-1 bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 rounded-full text-sm font-medium hover:shadow-md transition-shadow"
                       >
                         {tech}
                       </span>
