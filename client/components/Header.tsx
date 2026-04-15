@@ -16,44 +16,48 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-gradient-to-r from-white via-blue-50 to-purple-50 border-b border-purple-200 shadow-sm">
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        {/* Logo */}
-        <Link to="/" className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          MK
+    <header className="sticky top-0 z-50 border-b border-cyan-900/10 bg-white/75 shadow-[0_12px_40px_rgba(15,23,42,0.08)] backdrop-blur-2xl">
+      <div className="container mx-auto flex items-center justify-between px-4 py-4">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-3 text-2xl font-bold tracking-[0.18em] text-slate-900"
+        >
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-cyan-200 bg-gradient-to-br from-cyan-100 to-blue-100 text-base font-extrabold tracking-[0.08em] text-cyan-800 shadow-[0_12px_28px_rgba(56,189,248,0.16)]">
+            MK
+          </span>
+          <span className="bg-gradient-to-r from-cyan-700 via-blue-700 to-violet-700 bg-clip-text text-transparent">
+            MANOJ KUMAR
+          </span>
         </Link>
 
-        {/* Desktop Navigation */}
         <nav className="hidden md:flex gap-8">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-cyan-700"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-foreground"
+          className="md:hidden text-slate-700"
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
-      {/* Mobile Navigation */}
       {mobileOpen && (
-        <nav className="md:hidden bg-gradient-to-b from-blue-50 to-purple-50 border-t border-purple-200">
-          <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
+        <nav className="md:hidden border-t border-slate-200 bg-white/95">
+          <div className="container mx-auto flex flex-col gap-4 px-4 py-4">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+                className="text-sm font-medium text-slate-600 transition-colors hover:text-cyan-700"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}

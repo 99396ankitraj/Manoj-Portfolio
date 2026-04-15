@@ -5,7 +5,7 @@ export function ExperienceSection() {
     {
       role: "Python Backend Developer",
       company: "WhatBytes",
-      period: "Nov 2025 – Present",
+      period: "Nov 2025 - Present",
       type: "Internship",
       location: "Remote",
       highlights: [
@@ -19,7 +19,7 @@ export function ExperienceSection() {
     {
       role: "Python Full Stack Developer",
       company: "QSpiders Training Program",
-      period: "May 2024 – Apr 2025",
+      period: "May 2024 - Apr 2025",
       type: "Training Program",
       location: "Remote",
       highlights: [
@@ -31,47 +31,55 @@ export function ExperienceSection() {
   ];
 
   return (
-    <section id="experience" className="py-20 md:py-32 bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-4">
-            Professional Experience
-          </h2>
-          <p className="text-lg text-muted-foreground mb-16">
-            Building scalable systems and solving complex problems in production environments.
-          </p>
+    <section
+      id="experience"
+      className="relative overflow-hidden bg-white py-12 md:py-20"
+    >
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-cyan-700">
+              Timeline
+            </p>
+            <h2 className="mb-4 text-4xl font-bold text-slate-900 md:text-5xl">
+              Professional Experience
+            </h2>
+            <p className="mb-16 text-lg text-slate-600">
+              Building scalable systems and solving complex problems in production environments.
+            </p>
+          </div>
 
-          <div className="space-y-8">
+          <div className="grid gap-8 xl:grid-cols-2">
             {experiences.map((exp, idx) => (
               <div
                 key={idx}
-                className="bg-gradient-to-br from-white to-blue-50 rounded-xl p-8 border border-purple-200 hover:shadow-xl hover:border-blue-300 transition-all"
+                className="rounded-[2rem] border border-slate-200 bg-slate-50 p-8 shadow-[0_18px_45px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-[0_22px_55px_rgba(59,130,246,0.12)] md:p-10"
               >
-                <div className="flex items-start justify-between mb-4 flex-col sm:flex-row">
+                <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div>
-                    <h3 className="text-2xl font-bold text-foreground">
-                      {exp.role}
-                    </h3>
-                    <p className="text-primary font-semibold">
-                      {exp.company} • {exp.type}
+                    <p className="mb-3 inline-flex rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-700">
+                      {exp.type}
+                    </p>
+                    <h3 className="text-2xl font-bold text-slate-900">{exp.role}</h3>
+                    <p className="mt-1 text-sm font-semibold text-cyan-700">
+                      {exp.company} <span className="text-slate-400">-</span>{" "}
+                      {exp.location}
                     </p>
                   </div>
-                  <div className="text-right mt-4 sm:mt-0">
-                    <p className="text-sm font-medium text-muted-foreground">
-                      {exp.period}
-                    </p>
-                    <p className="text-sm text-muted-foreground">{exp.location}</p>
+                  <div className="text-left sm:text-right">
+                    <p className="text-sm font-medium text-slate-600">{exp.period}</p>
+                    <p className="text-sm text-slate-500">{exp.location}</p>
                   </div>
                 </div>
 
                 <ul className="space-y-3">
                   {exp.highlights.map((highlight, i) => (
-                    <li key={i} className="flex gap-3 text-foreground">
+                    <li key={i} className="flex gap-3 text-slate-700">
                       <CheckCircle2
                         size={20}
-                        className="text-primary flex-shrink-0 mt-1"
+                        className="mt-1 flex-shrink-0 text-cyan-600"
                       />
-                      <span>{highlight}</span>
+                      <span className="leading-relaxed">{highlight}</span>
                     </li>
                   ))}
                 </ul>

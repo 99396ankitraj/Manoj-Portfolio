@@ -1,5 +1,5 @@
 /** @import must precede all other statements */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -12,89 +12,51 @@
    * A different format will require also updating the theme in tailwind.config.ts.
   */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 210 12% 15%;
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 12% 15%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 12% 15%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 217 91% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 198 100% 45%;
+    --primary-foreground: 210 40% 98%;
 
-    --secondary: 210 12% 15%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 214 95% 93%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 210 14% 89%;
-    --muted-foreground: 210 8% 40%;
+    --muted: 214 32% 93%;
+    --muted-foreground: 215 16% 45%;
 
-    --accent: 262 80% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 255 92% 92%;
+    --accent-foreground: 222 47% 11%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 52%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 210 14% 89%;
-    --input: 210 14% 89%;
-    --ring: 217 91% 50%;
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 198 100% 45%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
+    --sidebar-background: 0 0% 100%;
 
-    --sidebar-foreground: 210 12% 15%;
+    --sidebar-foreground: 222 47% 11%;
 
-    --sidebar-primary: 217 91% 50%;
+    --sidebar-primary: 198 100% 45%;
 
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary-foreground: 210 40% 98%;
 
-    --sidebar-accent: 262 80% 50%;
+    --sidebar-accent: 255 92% 92%;
 
-    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-accent-foreground: 222 47% 11%;
 
-    --sidebar-border: 210 14% 89%;
+    --sidebar-border: 214 32% 88%;
 
-    --sidebar-ring: 217 91% 50%;
-  }
-
-  .dark {
-    --background: 210 10% 12%;
-    --foreground: 210 20% 98%;
-
-    --card: 210 12% 18%;
-    --card-foreground: 210 20% 98%;
-
-    --popover: 210 12% 18%;
-    --popover-foreground: 210 20% 98%;
-
-    --primary: 217 91% 60%;
-    --primary-foreground: 210 10% 12%;
-
-    --secondary: 210 20% 98%;
-    --secondary-foreground: 210 10% 12%;
-
-    --muted: 210 12% 30%;
-    --muted-foreground: 210 14% 70%;
-
-    --accent: 262 80% 60%;
-    --accent-foreground: 210 10% 12%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 210 12% 25%;
-    --input: 210 12% 25%;
-    --ring: 217 91% 60%;
-    --sidebar-background: 210 10% 12%;
-    --sidebar-foreground: 210 20% 98%;
-    --sidebar-primary: 217 91% 60%;
-    --sidebar-primary-foreground: 210 10% 12%;
-    --sidebar-accent: 262 80% 60%;
-    --sidebar-accent-foreground: 210 10% 12%;
-    --sidebar-border: 210 12% 25%;
-    --sidebar-ring: 217 91% 60%;
+    --sidebar-ring: 198 100% 45%;
   }
 }
 
@@ -104,7 +66,35 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    position: relative;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at top, rgba(56, 189, 248, 0.1), transparent 32%),
+      radial-gradient(circle at 80% 15%, rgba(99, 102, 241, 0.08), transparent 28%),
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle, rgba(56, 189, 248, 0.55) 1px, transparent 1.4px),
+      radial-gradient(circle, rgba(99, 102, 241, 0.35) 1px, transparent 1.3px);
+    background-size: 3rem 3rem, 5rem 5rem;
+    background-position: 0 0, 1.5rem 1.5rem;
+    opacity: 0.08;
+    animation: twinkle 12s ease-in-out infinite;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
   }
 
   :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
@@ -116,5 +106,41 @@
   code {
     overflow-x: auto;
     white-space: pre;
+  }
+
+  ::selection {
+    background: rgba(103, 232, 249, 0.24);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  @keyframes twinkle {
+    0%, 100% {
+      opacity: 0.12;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.2;
+      transform: scale(1.04);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -14px, 0);
+    }
+  }
+
+  @keyframes drift {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-48px, 28px, 0);
+    }
   }
 }
